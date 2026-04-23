@@ -1,0 +1,8 @@
+
+@section('formulaire')
+
+<form action="">
+    <input type="text">
+    <input type="text">
+</form>
+@endsection
