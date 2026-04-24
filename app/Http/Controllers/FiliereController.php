@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Filiere;
 use Illuminate\Http\Request;
 
 class FiliereController extends Controller
@@ -11,7 +12,8 @@ class FiliereController extends Controller
      */
     public function index()
     {
-        //
+     $filiere= Filiere ::all();
+     return view('filieres.index' , compact('filiere'));
     }
 
     /**
@@ -27,7 +29,7 @@ class FiliereController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        
     }
 
     /**

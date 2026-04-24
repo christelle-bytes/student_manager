@@ -1,0 +1,105 @@
+
+table {
+
+    width: 100%;
+    border-collapse: collapse; /* Supprime les doubles bordures */
+    margin: 25px 0;
+    font-size: 1rem;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: #333;
+}
+
+/* En-tête épuré */
+thead tr {
+    background-color: #f8f9fa; /* Gris très clair */
+    border-bottom: 2px solid #ececec;
+    text-align: left;
+}
+
+th {
+    padding: 15px;
+    font-weight: 600;
+    color: #555;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+/* Corps du tableau */
+td {
+    padding: 15px;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+/* Effet discret au survol */
+tbody tr:hover {
+    background-color: #fcfcfc;
+}
+
+/* Largeur fixe pour la colonne Nom pour un meilleur équilibre */
+td:first-child {
+    font-weight: bold;
+    width: 30%;
+}
+
+
+
+/*le formulaire */
+
+.form-container {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    font-family: sans-serif;
+}
+
+/* Aligne deux éléments par ligne */
+.form-group {
+    display: flex;
+    gap: 15px; /* Espace entre les inputs */
+    margin-bottom: 15px;
+}
+
+/* Style commun pour inputs et selects */
+input[type="text"], 
+input[type="email"], 
+input[type="tel"], 
+input[type="date"], 
+select {
+    flex: 1; /* Chaque champ prend la même place */
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+/* Couleur au clic */
+input:focus, select:focus {
+    border-color: #3498db;
+}
+
+/* Pour le select de filière qui doit prendre toute la largeur */
+.full-width {
+    width: 100%;
+}
+
+/* Bouton stylisé */
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.submit-btn:hover {
+    background-color: #2980b9;
+}

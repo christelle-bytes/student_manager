@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Etudiant;
+use App\Models\Filiere;
 use Illuminate\Http\Request;
 
 class EtudiantController extends Controller
@@ -11,7 +13,8 @@ class EtudiantController extends Controller
      */
     public function index()
     {
-        //
+        $etudiants=Etudiant::all();
+       return view("etudiants.index" , compact('etudiants'));
     }
 
     /**
@@ -19,7 +22,7 @@ class EtudiantController extends Controller
      */
     public function create()
     {
-        //
+       return view('etudiants.create');
     }
 
     /**
@@ -27,7 +30,24 @@ class EtudiantController extends Controller
      */
     public function store(Request $request)
     {
-        //
+
+        $filiere=Filiere::find(1);
+
+         $request['filiere_id'] = $filiere->id;
+        $validatedData=$request->validate([
+             '_token' => 'required|string',
+            'nom'=>'required|string',
+            'prenom'=>'required|string',
+            'email'=>'required|string',
+            'telephone'=>'required|string',
+            'date_naissance'=>'required|date',
+            'sexe'=>'required|enum',
+            'filiere_id'=>'required|numeric|exists:filiere,id',
+        ]);
+
+       $etud=Filiere::create($validatedData);
+
+       return redirect('/etudiants')->with(['success_message' => 'L\'etudiant a étè créé avec succès!']);
     }
 
     /**

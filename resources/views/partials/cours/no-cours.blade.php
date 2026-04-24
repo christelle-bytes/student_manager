@@ -1,0 +1,1 @@
+`<p> Pas de cours disponibles pour le moment</p>`

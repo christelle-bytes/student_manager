@@ -1,11 +1,27 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Bienvenue a HighFive university</h1>
-</body>
-</html>
+@extends('layouts.master')
+
+@section('title')
+Les etudiants
+@endsection
+
+@section('listesEtudiants')
+<a href="/">Page d'accueil</a>
+<h2> Les étudiants </h2>
+
+<table>
+    <thead>
+       <tr>
+           <th>Nom</th>
+           <th>email</th>
+           <th>sexe</th>
+           <th>filiere_id</th>
+           <th>telephone</th>
+        </tr>
+       
+    </thead>
+
+    <tbody>
+        @each('partials.etudiants.etudiant' , $etudiants , 'etudiant' , 'partials.etudiants.no-etudiants')
+    </tbody>
+</table>
+@endsection

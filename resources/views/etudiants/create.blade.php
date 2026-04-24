@@ -1,8 +1,10 @@
+@extends('layouts.master')
+
 
 @section('formulaire')
 
-<form action="">
-    <input type="text">
-    <input type="text">
+<form action="etudiants/create"  method="POST"  class="form-container">
+        @csrf
+   @include('partials/etudiants.etudiant-form')
 </form>
 @endsection
