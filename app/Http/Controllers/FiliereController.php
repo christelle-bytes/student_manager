@@ -21,7 +21,8 @@ class FiliereController extends Controller
      */
     public function create()
     {
-        //
+    
+      return view('filieres.create' );
     }
 
     /**
@@ -29,7 +30,12 @@ class FiliereController extends Controller
      */
     public function store(Request $request)
     {
-        
+        $validatedData=$request->validate([
+            'nom' =>'required|string|max:255'
+        ]);
+
+        Filiere::create($validatedData);
+        return redirect()->route('filieres.index')->with ('success' , 'Filiere enregistrer avec succès!');
     }
 
     /**
@@ -45,7 +51,8 @@ class FiliereController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $filiere=Filiere::all();
+        return view('filieres.edit', compact('filiere'));
     }
 
     /**
@@ -53,7 +60,13 @@ class FiliereController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $validatedData=$request->validate([
+            'nom' => 'required|string|max:255'
+        ]);
+
+         $filiere->update($validatedData);
+
+    return redirect()->route('filiere.index')->with('success', 'filiere mis à jour !');
     }
 
     /**

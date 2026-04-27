@@ -9,19 +9,16 @@
     <!-- <link rel="stylesheet" href="> -->
 </head>
 <body>
+
+        @include('layouts.header')
+        
     <h1>Bienvenue a HighFive university</h1>
     
-    <a href="/etudiants">voir les etudiants</a> <br>
-    <a href="/filieres">Voir les filieres</a> <br>
-    <a href="/cours">Voir les cours</a> <br>
-    <a href="/etudiants/create">Voir le formulaire</a> <br>
-        
-
-
         @yield('listesEtudiants')
         @yield('listesFilieres')
         @yield('listesCours')
         @yield('formulaire')
+        @yield('content')
 
 
 

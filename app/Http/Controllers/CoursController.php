@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cours;
+use App\Models\Filiere;
 use Illuminate\Http\Request;
 
 class CoursController extends Controller
@@ -22,7 +23,9 @@ class CoursController extends Controller
      */
     public function create()
     {
-        //
+         $filieres=Filiere::all();
+       return view('cours.create', compact('filieres'));
+
     }
 
     /**
@@ -30,7 +33,18 @@ class CoursController extends Controller
      */
     public function store(Request $request)
     {
-        //
+       $filieres=Filiere::find(1);
+       $request['filiere_id'] =$filieres->id;
+
+
+       $validatedData=$request->validate([
+        'nom'=>'required|string|max:255',
+        'descrption'=>'required|string|max:355',
+        'filiere_id'=>'required|numeric|exists:filieres,id',
+       ]);
+
+       Cours::create($validatedData);
+       return redirect()->route('cours.index')->with('success' , 'Cours enregistrer avec success !');
     }
 
     /**

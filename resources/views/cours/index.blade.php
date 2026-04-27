@@ -6,6 +6,7 @@ Les cours
 @endsection
 
 @section('listesEtudiants')
+<a href="/cours/create">Enregistrer un cours</a> <br>
 <a href="/">Page d'accueil</a>
 <h2> Les cours</h2>
 
